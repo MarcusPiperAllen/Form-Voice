@@ -1,0 +1,114 @@
+Build a mobile-first web app called FormVoice.
+
+Purpose:
+FormVoice helps utility field workers complete structured test pit reports by speaking instead of typing. This is designed for real field conditions where workers may be tired, wearing gloves, or using a phone outdoors.
+
+Build Version 1 only.
+
+Tech:
+Use React, Vite, and Tailwind CSS.
+
+Core concept:
+This is not a generic AI report writer. It is a voice-to-structured-form tool for utility test pit documentation.
+
+Report Type:
+Support one report type for V1:
+Test Pit Report.
+
+Required Test Pit Fields:
+- Project Name
+- Date
+- Inspector / Crew
+- Test Pit Number
+- Address / Location
+- GPS Coordinates
+- Utility Type
+- Utility Size
+- Utility Material
+- Depth to Top of Utility
+- Surface Conditions
+- Excavation Method
+- Findings / Observations
+- Safety Concerns
+- Photos Taken: Yes / No
+- Additional Notes
+
+Core Features:
+
+1. Full Report Voice Capture
+- Add a large “Record Full Report” button at the top.
+- Use browser speech-to-text if supported.
+- Put the raw transcript into a “Review Notes” text area.
+- User must be able to manually edit the transcript.
+
+2. Process Voice Notes
+- Add a “Process Notes Into Fields” button.
+- Use simple browser-side keyword matching / regex only.
+- Do not use external AI APIs.
+- Try to auto-fill matching fields from the transcript.
+
+Example parsing behavior:
+- If transcript includes “water main,” suggest Utility Type = Water.
+- If transcript includes “gas,” suggest Utility Type = Gas.
+- If transcript includes “electric,” suggest Utility Type = Electric.
+- If transcript includes “ductile iron,” suggest Utility Material = Ductile Iron.
+- If transcript includes “PVC,” suggest Utility Material = PVC.
+- If transcript includes “cast iron,” suggest Utility Material = Cast Iron.
+- If transcript includes “four feet six inches” or “4 feet 6 inches,” suggest Depth to Top of Utility = 4 feet 6 inches.
+- If transcript includes “vac truck,” “hydro excavation,” or “hand dig,” suggest Excavation Method.
+- If transcript includes “photos taken” or “pictures taken,” set Photos Taken = Yes.
+- If transcript includes “no photos,” set Photos Taken = No.
+
+3. Field-Level Dictation
+- Add a small microphone button next to each field.
+- When clicked, allow the user to dictate only that field.
+- This helps fix missing or incorrect fields without re-recording the whole report.
+
+4. Required Field Review
+- Treat all main fields as required except Additional Notes.
+- If a required field is empty, show a red asterisk and “Needs Info.”
+- If a field is filled, show a green “Complete” indicator.
+- Show progress at the top, such as “10 of 15 fields complete.”
+
+5. Generate Report
+- Add a “Generate Report” button.
+- Keep the button disabled until all required fields are complete.
+- When generated, show a clean structured report with headings.
+- Add “Copy Report” button.
+- Add “Download .txt” button.
+
+6. Draft Saving
+- Save the current form and transcript to localStorage automatically.
+- Restore draft after refresh.
+- Add a “Clear Draft” button.
+
+7. Optional GPS
+- Add a “Use My Location” button for GPS coordinates.
+- If permission is granted, fill GPS Coordinates.
+- If permission is denied, allow manual entry.
+
+Design Requirements:
+- Mobile-first
+- Large touch targets for gloved hands
+- High contrast for outdoor visibility
+- Black/white/field-yellow or engineer-blue accent colors
+- Simple, no clutter
+- Clear step-by-step sections:
+  1. Record
+  2. Review
+  3. Complete Fields
+  4. Generate Report
+
+Constraints:
+- No backend
+- No login
+- No database
+- No external APIs
+- No PDF export yet
+- No Canva integration yet
+- Browser-only prototype
+- Keep code clean and easy to extend
+
+Important disclaimer:
+Add a visible disclaimer near the report output:
+“Generated reports must be reviewed for accuracy before submission.”

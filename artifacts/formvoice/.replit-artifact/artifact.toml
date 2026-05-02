@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "FormVoice"
+version = "1.0.0"
+id = "artifacts/formvoice"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21105
+
+[services.development]
+run = "pnpm --filter @workspace/formvoice run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/formvoice", "run", "build" ]
+publicDir = "artifacts/formvoice/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21105"
+BASE_PATH = "/"
